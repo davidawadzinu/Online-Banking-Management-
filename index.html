@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPNBozz Online Banking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-page" class="auth-container">
+        <div class="card">
+            <h2>Welcome to VPNBOZZ Bank</h2>
+            <p>Sign in to manage your account</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter 'user123'" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter 'password'" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+            </form>
+            <p id="login-error" class="error-msg hidden">Invalid username or password.</p>
+        </div>
+    </div>
+
+    <div id="dashboard-page" class="dashboard-container hidden">
+        <aside class="sidebar">
+            <div class="logo">VPNBOZZ Bank</div>
+            <nav>
+                <ul>
+                    <li class="active">Dashboard</li>
+                    <li id="logout-btn">Logout</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Welcome Back, <span id="user-display">User</span>!</h1>
+                <div class="account-info">Acc No: <strong id="acc-num-display">1234-5678-90</strong></div>
+            </header>
+
+            <section class="balance-card">
+                <h3>Available Balance</h3>
+                <div class="balance" id="balance-display">GHS5,000.00</div>
+            </section>
+
+            <section class="actions-grid">
+                <div class="card action-card">
+                    <h3>Deposit or Withdraw</h3>
+                    <div class="input-group">
+                        <label for="amount-input">Amount (GHS)</label>
+                        <input type="number" id="amount-input" min="1" placeholder="0.00">
+                    </div>
+                    <div class="btn-group">
+                        <button id="deposit-btn" class="btn btn-success">Deposit</button>
+                        <button id="withdraw-btn" class="btn btn-danger">Withdraw</button>
+                    </div>
+                </div>
+
+                <div class="card action-card">
+                    <h3>Transfer Funds</h3>
+                    <form id="transfer-form">
+                        <div class="input-group">
+                            <label for="recipient-acc">Recipient Account Number</label>
+                            <input type="text" id="recipient-acc" placeholder="e.g., 9876-5432-10" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="transfer-amount">Amount (GHS)</label>
+                            <input type="number" id="transfer-amount" min="1" placeholder="0.00" required>
+                        </div>
+                        <button type="submit" class="btn">Send Money</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="card history-card">
+                <h3>Recent Transactions</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Details</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaction-rows">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
